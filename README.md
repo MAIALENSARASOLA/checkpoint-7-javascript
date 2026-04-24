@@ -19,6 +19,7 @@ JavaScript se utiliza porque es el lenguaje estándar del desarrollo web en el n
 JavaScript puede escribirse en archivos `.js` o dentro de etiquetas `<script>` en un archivo HTML.
 
 ### Ejemplo
+
 ```js
 let mensaje = "Hola";
 console.log(mensaje);
@@ -67,34 +68,167 @@ Esta imagen muestra de forma visual los principales tipos de datos en JavaScript
 
 ## 3. Tres funciones de String en JS
 
-### ¿Qué son?
-Son métodos que permiten transformar o consultar información dentro de una cadena de texto.
+### ¿Qué es un String en JavaScript?
 
-### ¿Para qué se utilizan?
-Para realizar tareas como formatear texto que introduce el usuario o buscar palabras clave dentro de un párrafo.
+Un String es un tipo de dato que representa texto. En JavaScript, los textos se escriben entre comillas simples (' '), comillas dobles (" ") o backticks (` `).
 
-### ¿Por qué se utilizan?
-Evitan que el programador tenga que escribir algoritmos complejos para tareas comunes como pasar un texto a mayúsculas.
-
-### Sintaxis
 ```js
-string.toUpperCase();
-string.toLowerCase();
-string.includes("busqueda");
+let nombre = "Maialen";
+let ciudad = 'Donostia';
+let saludo = `Hola, ${nombre}`;
+```
+
+Los Strings tienen métodos (funciones) que permiten manipular el texto, como cambiar mayúsculas/minúsculas o buscar contenido dentro de él.
+
+### ¿Para qué se utilizan los métodos de String?
+
+Se utilizan para trabajar con texto de forma sencilla. Por ejemplo:
+
+- Formatear texto introducido por el usuario
+- Comparar palabras sin errores de mayúsculas/minúsculas
+- Buscar contenido dentro de una frase
+
+### ¿Por qué son importantes?
+
+Porque en casi cualquier aplicación se trabaja con texto (formularios, nombres, emails, mensajes).
+Estos métodos evitan tener que crear lógica compleja para tareas básicas.
+
+### 3.1 Método toUpperCase()
+
+### ¿Qué hace?
+
+Convierte todo el texto a mayúsculas.
+
+Sintaxis
+
+```js
+texto.toUpperCase();
 ```
 
 ### Ejemplo
 ```js
 let mensaje = "JavaScript es potente";
 
-console.log(mensaje.toUpperCase()); // "JAVASCRIPT ES POTENTE"
-console.log(mensaje.toLowerCase()); // "javascript es potente"
-console.log(mensaje.includes("JS")); // false
+console.log(mensaje.toUpperCase());
 ```
 
-### Explicación del ejemplo
-toUpperCase y toLowerCase cambian la capitalización del texto, mientras que includes verifica si una subcadena existe dentro del mensaje original.
+### Resultado
+"JAVASCRIPT ES POTENTE"
 
+### Explicación
+
+El método transforma todas las letras a mayúsculas.
+Importante: no modifica el String original, devuelve uno nuevo.
+
+```js
+let palabra = "hola";
+
+console.log(palabra.toUpperCase()); // "HOLA"
+console.log(palabra); // "hola"
+```
+
+### ¿Cuándo se utiliza?
+Mostrar títulos o mensajes
+Normalizar texto
+Comparaciones sin errores de formato
+
+###  3.2 Método toLowerCase()
+
+¿Qué hace?
+
+Convierte todo el texto a minúsculas.
+
+### Sintaxis
+
+texto.toLowerCase();
+
+Ejemplo
+
+```js
+let email = "MAIALEN@GMAIL.COM";
+
+console.log(email.toLowerCase());
+```
+
+### Resultado
+"maialen@gmail.com"
+
+### Explicación
+
+Convierte el texto a minúsculas, lo que es muy útil para evitar errores al comparar textos.
+
+```js
+let respuesta = "SI";
+
+if (respuesta.toLowerCase() === "si") {
+  console.log("Respuesta válida");
+}
+```
+
+### ¿Cuándo se utiliza?
+Validación de formularios
+Comparación de texto sin importar mayúsculas
+Normalización de datos
+
+### 3.3 Método includes()
+
+### ¿Qué hace?
+
+Comprueba si un texto contiene otro texto dentro.
+Devuelve true o false.
+
+### Sintaxis
+
+texto.includes("valor");
+
+### Ejemplo
+
+```js
+let mensaje = "JavaScript es potente";
+
+console.log(mensaje.includes("JavaScript"));
+console.log(mensaje.includes("JS"));
+```
+
+### Resultado
+true
+false
+
+### Explicación
+
+Devuelve true si encuentra el texto exacto.
+Devuelve false si no lo encuentra.
+
+En este caso:
+
+"JavaScript" sí está → true
+"JS" no aparece como tal → false
+
+⚠️ Importante: distingue mayúsculas y minúsculas
+
+```js
+let texto = "Hola Mundo";
+
+console.log(texto.includes("Mundo")); // true
+console.log(texto.includes("mundo")); // false
+```
+
+### Cómo evitar problemas con mayúsculas
+
+```js
+let texto = "Hola Mundo";
+
+console.log(texto.toLowerCase().includes("mundo")); // true
+```
+
+### ¿Cuándo se utiliza?
+Buscar palabras en textos
+Validar emails o inputs
+Filtros de búsqueda
+
+### Conclusión
+
+Los métodos de String como toUpperCase(), toLowerCase() e includes() son fundamentales para trabajar con texto en JavaScript. Permiten transformar, comparar y analizar cadenas de forma sencilla y eficiente.
 
 ## 4. ¿Qué es un condicional?
 
@@ -161,6 +295,14 @@ console.log(acceso); // "Denegado"
 ###  Explicación del ejemplo
 
 El programa evalúa la edad. Como 16 es menor que 18, el operador elige el segundo valor ("Denegado") y lo asigna a la variable acceso.
+
+### ¿Cuándo conviene usarlo?
+
+Conviene usar el operador ternario cuando la condición es sencilla y solo hay dos posibles resultados. Por ejemplo, cuando queremos asignar un mensaje a una variable según si una condición se cumple o no.
+
+### ¿Cuándo no conviene usarlo?
+
+No conviene usarlo cuando hay muchas condiciones o cuando la lógica es larga, porque puede hacer que el código sea difícil de leer. En esos casos es mejor utilizar `if...else`.
 
 
 ## 6. Declaración de función vs Expresión de función
@@ -233,7 +375,7 @@ usuario.saludar(); // "Hola, soy Maialen"
 ```
 
 ### Explicación del ejemplo
-Dentro del método saludar, this apunta al objeto usuario. Al usar this.nombre, el programa sabe que debe buscar la propiedad nombre de ese objeto en particular.
+Dentro del método saludar, this apunta al objeto usuario. Es importante tener en cuenta que el valor de `this` puede cambiar según cómo se llame a la función. En este ejemplo, como la función `saludar` se llama desde `usuario.saludar()`, `this` hace referencia al objeto `usuario`.
 
 ### Imagen
 ![Diagrama explicativo de this en JavaScript](./img/this-javascript.png)
@@ -242,4 +384,110 @@ Esta imagen ayuda a entender que, dentro de un método, `this` hace referencia a
 
 ## 8. Ejercicio práctico
 
-La resolución del ejercicio práctico solicitado se encuentra en el archivo app.js. En ese archivo se crea una función que recibe cuatro argumentos, suma los dos primeros, suma los dos segundos, multiplica ambos resultados y muestra un mensaje en consola según si el resultado es mayor o menor que 50.
+### Enunciado del ejercicio
+
+El ejercicio pide crear una función en JavaScript que acepte cuatro argumentos.
+
+La función debe hacer lo siguiente:
+
+- Sumar los dos primeros argumentos.
+- Sumar los dos segundos argumentos.
+- Multiplicar los dos resultados obtenidos.
+- Comprobar si el resultado final es mayor que 50.
+- Mostrar un mensaje en consola dependiendo del resultado.
+
+### Si el resultado es mayor que 50, debe mostrar:
+
+"¡El número es mayor que 50!"
+
+
+### Si el resultado es menor que 50, debe mostrar:
+
+"¡El número es menor que 50!"
+
+### Código del ejercicio
+
+```js
+function calcularNumero(num1, num2, num3, num4) {
+  let sumaPrimeros = num1 + num2;
+  let sumaSegundos = num3 + num4;
+  let resultado = sumaPrimeros * sumaSegundos;
+
+  if (resultado > 50) {
+    console.log("¡El número es mayor que 50!");
+  } else {
+    console.log("¡El número es menor que 50!");
+  }
+}
+```
+
+### Explicación paso a paso
+
+Primero se crea una función llamada calcularNumero.
+
+function calcularNumero(num1, num2, num3, num4) {
+
+Esta función recibe cuatro parámetros: num1, num2, num3 y num4.
+
+Después, se suman los dos primeros números:
+
+let sumaPrimeros = num1 + num2;
+
+Luego, se suman los dos segundos números:
+
+let sumaSegundos = num3 + num4;
+
+Después, se multiplican los dos resultados:
+
+let resultado = sumaPrimeros * sumaSegundos;
+
+Por último, se usa un condicional if...else para comprobar si el resultado es mayor que 50.
+
+```js
+if (resultado > 50) {
+  console.log("¡El número es mayor que 50!");
+} else {
+  console.log("¡El número es menor que 50!");
+}
+
+```
+
+### Ejemplo con resultado mayor que 50
+
+```js
+calcularNumero(10, 5, 3, 2);
+```
+
+### La operación sería:
+
+(10 + 5) * (3 + 2) → 15 * 5 → 75
+
+
+### Como 75 es mayor que 50, la consola muestra:
+
+"¡El número es mayor que 50!"
+
+### Ejemplo con resultado menor que 50
+
+```js
+calcularNumero(2, 3, 4, 1);
+```
+
+### La operación sería:
+
+```js
+(2 + 3) * (4 + 1)
+5 * 5
+25
+```
+
+Como 25 es menor que 50, la consola muestra:
+
+"¡El número es menor que 50!"
+
+### Conclusión
+
+Este ejercicio permite practicar varios conceptos fundamentales de JavaScript: funciones, parámetros, variables, operadores aritméticos, condicionales y uso de console.log().
+
+La función recibe datos, realiza operaciones con ellos y toma una decisión según el resultado final.
+
